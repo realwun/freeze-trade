@@ -1,0 +1,21 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+
+-- Assume remote events are set up by the game for admin actions
+local AdminRemotes = ReplicatedStorage:FindFirstChild("AdminRemotes")
+if not AdminRemotes then
+    AdminRemotes = Instance.new("Folder")
+    AdminRemotes.Name = "AdminRemotes"
+    AdminRemotes.Parent = ReplicatedStorage
+end
+
+local AddTokensRemote = AdminRemotes:FindFirstChild("AddTokens")
+if not AddTokensRemote then
+    AddTokensRemote = Instance.new("RemoteEvent")
+    AddTokensRemote.Name = "AddTokens"
+    AddTokensRemote.Parent = AdminRemotes
+end
+
+-- Additional setup for other remotes can be added here.
